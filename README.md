@@ -178,6 +178,26 @@
 <br>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                         AI BENCHMARKS & TELEMETRY                         -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img src="assets/divider.svg" width="70%" alt="" />
+
+<br><br>
+
+## `⟐ AI BENCHMARKS & TELEMETRY ⟐`
+
+<br>
+
+<img src="assets/benchmarks.svg" width="95%" alt="Verified AI System Benchmarks — Atheris-1.5B GRPO, Enterprise RAG, and Prisma Agent" />
+
+</div>
+
+<br>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 <!--                            LEETCODE STATS                                -->
 <!-- ═══════════════════════════════════════════════════════════════════════════ -->
 

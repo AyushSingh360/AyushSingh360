@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250">
+  <defs>
+    <clipPath id="clipBench">
+      <rect width="800" height="250" rx="12" />
+    </clipPath>
+    <linearGradient id="benchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#09111E" />
+      <stop offset="100%" style="stop-color:#111C33" />
+    </linearGradient>
+    <linearGradient id="benchGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:0.09" />
+      <stop offset="50%" style="stop-color:#7DD3FC;stop-opacity:0.02" />
+      <stop offset="100%" style="stop-color:#38BDF8;stop-opacity:0.05" />
+    </linearGradient>
+    <linearGradient id="panelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:0.06" />
+      <stop offset="100%" style="stop-color:#0F172A;stop-opacity:0.45" />
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0284C7" />
+      <stop offset="100%" style="stop-color:#7DD3FC" />
+    </linearGradient>
+    <linearGradient id="barMint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0D9488" />
+      <stop offset="100%" style="stop-color:#5EEAD4" />
+    </linearGradient>
+    <linearGradient id="barIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4F46E5" />
+      <stop offset="100%" style="stop-color:#A5B4FC" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes fill70 { 0% { width: 0; } 100% { width: 147px; } }
+    @keyframes fill92 { 0% { width: 0; } 100% { width: 193px; } }
+    @keyframes fill100 { 0% { width: 0; } 100% { width: 210px; } }
+    @keyframes snowBenchA {
+      0%   { transform: translate(0px, -14px); opacity: 0; }
+      10%  { opacity: 0.55; }
+      50%  { transform: translate(10px, 125px); opacity: 0.42; }
+      90%  { opacity: 0.55; }
+      100% { transform: translate(-8px, 264px); opacity: 0; }
+    }
+    @keyframes snowBenchB {
+      0%   { transform: translate(0px, -14px); opacity: 0; }
+      10%  { opacity: 0.4; }
+      50%  { transform: translate(-10px, 125px); opacity: 0.32; }
+      90%  { opacity: 0.4; }
+      100% { transform: translate(8px, 264px); opacity: 0; }
+    }
+
+    .bg { fill: url(#benchBg); }
+    .glass { fill: url(#benchGlass); stroke: #BAE6FD; stroke-opacity: 0.22; stroke-width: 1; }
+    .panel { fill: url(#panelGlass); stroke: #BAE6FD; stroke-opacity: 0.16; stroke-width: 1; }
+    .hdr { font-family: 'JetBrains Mono', monospace; fill: #BAE6FD; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+    .hdr-sub { font-family: 'Segoe UI', sans-serif; fill: #94A3B8; font-size: 11px; }
+    .p-title { font-family: 'Segoe UI', sans-serif; fill: #E0F2FE; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    .p-sub { font-family: 'JetBrains Mono', monospace; fill: #64748B; font-size: 9.5px; letter-spacing: 0.8px; }
+    .kpi-cyan { font-family: 'Segoe UI', sans-serif; fill: #7DD3FC; font-size: 28px; font-weight: 700; }
+    .kpi-mint { font-family: 'Segoe UI', sans-serif; fill: #5EEAD4; font-size: 28px; font-weight: 700; }
+    .kpi-indigo { font-family: 'Segoe UI', sans-serif; fill: #A5B4FC; font-size: 28px; font-weight: 700; }
+    .kpi-label { font-family: 'Segoe UI', sans-serif; fill: #CBD5E1; font-size: 11px; }
+    .stat { font-family: 'JetBrains Mono', monospace; fill: #94A3B8; font-size: 10px; }
+    .stat-hi { font-family: 'JetBrains Mono', monospace; fill: #E0F2FE; font-size: 10px; font-weight: 600; }
+    .track { fill: #0F172A; stroke: #BAE6FD; stroke-opacity: 0.12; stroke-width: 0.6; }
+    .bar-cyan { fill: url(#barCyan); animation: fill70 1.4s ease-out forwards; }
+    .bar-mint { fill: url(#barMint); animation: fill92 1.6s ease-out forwards; }
+    .bar-indigo { fill: url(#barIndigo); animation: fill100 1.8s ease-out forwards; }
+    .live-dot { fill: #38BDF8; animation: pulseDot 2s ease-in-out infinite; }
+    .sfA { fill: #F0F9FF; animation: snowBenchA 8.5s linear infinite; }
+    .sfB { fill: #BAE6FD; animation: snowBenchB 11s linear infinite; }
+  </style>
+
+  <!-- Outer Frosted Frame -->
+  <rect width="800" height="250" rx="12" class="bg" />
+  <rect x="0.5" y="0.5" width="799" height="249" rx="12" class="glass" />
+  <line x1="20" y1="1" x2="780" y2="1" stroke="#E0F2FE" stroke-opacity="0.32" stroke-width="1" />
+
+  <!-- Continuous Snowfall -->
+  <g clip-path="url(#clipBench)">
+    <g transform="translate(32,0)"><circle cx="0" cy="0" r="1.2" class="sfA" style="animation-delay:-0.7s" /></g>
+    <g transform="translate(88,0)"><circle cx="0" cy="0" r="1.5" class="sfB" style="animation-delay:-3.4s" /></g>
+    <g transform="translate(148,0)"><circle cx="0" cy="0" r="1.0" class="sfA" style="animation-delay:-6.2s" /></g>
+    <g transform="translate(212,0)"><circle cx="0" cy="0" r="1.4" class="sfB" style="animation-delay:-1.9s" /></g>
+    <g transform="translate(274,0)"><circle cx="0" cy="0" r="1.6" class="sfA" style="animation-delay:-4.8s" /></g>
+    <g transform="translate(338,0)"><circle cx="0" cy="0" r="1.1" class="sfB" style="animation-delay:-8.1s" /></g>
+    <g transform="translate(402,0)"><circle cx="0" cy="0" r="1.5" class="sfA" style="animation-delay:-2.3s" /></g>
+    <g transform="translate(466,0)"><circle cx="0" cy="0" r="1.2" class="sfB" style="animation-delay:-5.6s" /></g>
+    <g transform="translate(530,0)"><circle cx="0" cy="0" r="1.6" class="sfA" style="animation-delay:-0.4s" /></g>
+    <g transform="translate(594,0)"><circle cx="0" cy="0" r="1.1" class="sfB" style="animation-delay:-7.3s" /></g>
+    <g transform="translate(658,0)"><circle cx="0" cy="0" r="1.4" class="sfA" style="animation-delay:-3.9s" /></g>
+    <g transform="translate(722,0)"><circle cx="0" cy="0" r="1.6" class="sfB" style="animation-delay:-6.7s" /></g>
+    <g transform="translate(772,0)"><circle cx="0" cy="0" r="1.2" class="sfA" style="animation-delay:-1.4s" /></g>
+  </g>
+
+  <!-- Header Strip -->
+  <circle cx="32" cy="30" r="4" class="live-dot" />
+  <text x="46" y="34" class="hdr">AI_SYSTEM_BENCHMARKS.LOG</text>
+  <text x="776" y="34" text-anchor="end" class="hdr-sub">empirical evals · post-training · retrieval · agents</text>
+  <line x1="22" y1="48" x2="778" y2="48" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8" />
+
+  <!-- Panel 1: Atheris-1.5B -->
+  <g transform="translate(22, 62)">
+    <rect width="242" height="168" rx="10" class="panel" />
+    <rect x="16" y="0" width="44" height="2" rx="1" fill="#38BDF8" />
+    <text x="16" y="26" class="p-title">ATHERIS-1.5B</text>
+    <text x="16" y="40" class="p-sub">GRPO · LoRA r=16 · GSM8K</text>
+
+    <text x="16" y="78" class="kpi-cyan">70.0%</text>
+    <text x="106" y="78" class="kpi-label">pass@1 (+4.0 pts)</text>
+
+    <rect x="16" y="92" width="210" height="6" rx="3" class="track" />
+    <rect x="16" y="92" width="147" height="6" rx="3" class="bar-cyan" />
+
+    <text x="16" y="122" class="stat">Throughput</text><text x="106" y="122" class="stat-hi">86.4 tok/s</text>
+    <text x="16" y="139" class="stat">Artifact</text><text x="106" y="139" class="stat-hi">940 MB Q4_K_M</text>
+    <text x="16" y="156" class="stat">Ablation</text><text x="106" y="156" class="stat-hi">150 vs 900 step</text>
+  </g>
+
+  <!-- Panel 2: Enterprise RAG -->
+  <g transform="translate(279, 62)">
+    <rect width="242" height="168" rx="10" class="panel" />
+    <rect x="16" y="0" width="44" height="2" rx="1" fill="#2DD4BF" />
+    <text x="16" y="26" class="p-title">ENTERPRISE RAG</text>
+    <text x="16" y="40" class="p-sub">FAISS IndexFlatIP · FastAPI</text>
+
+    <text x="16" y="78" class="kpi-mint">92.0%</text>
+    <text x="106" y="78" class="kpi-label">unseen test acc</text>
+
+    <rect x="16" y="92" width="210" height="6" rx="3" class="track" />
+    <rect x="16" y="92" width="193" height="6" rx="3" class="bar-mint" />
+
+    <text x="16" y="122" class="stat">Latency</text><text x="106" y="122" class="stat-hi">580 ms p50</text>
+    <text x="16" y="139" class="stat">FAISS</text><text x="106" y="139" class="stat-hi">1.14 ms p50</text>
+    <text x="16" y="156" class="stat">Threshold</text><text x="106" y="156" class="stat-hi">0.70 → 0.52</text>
+  </g>
+
+  <!-- Panel 3: Prisma Agent -->
+  <g transform="translate(536, 62)">
+    <rect width="242" height="168" rx="10" class="panel" />
+    <rect x="16" y="0" width="44" height="2" rx="1" fill="#818CF8" />
+    <text x="16" y="26" class="p-title">PRISMA AGENT</text>
+    <text x="16" y="40" class="p-sub">LangGraph · Parallel Swarm</text>
+
+    <text x="16" y="78" class="kpi-indigo">-35.7%</text>
+    <text x="124" y="78" class="kpi-label">vs sequential</text>
+
+    <rect x="16" y="92" width="210" height="6" rx="3" class="track" />
+    <rect x="16" y="92" width="210" height="6" rx="3" class="bar-indigo" />
+
+    <text x="16" y="122" class="stat">Subtasks</text><text x="106" y="122" class="stat-hi">17 / 17 passed</text>
+    <text x="16" y="139" class="stat">Audit Suite</text><text x="106" y="139" class="stat-hi">5 coding tasks</text>
+    <text x="16" y="156" class="stat">Workers</text><text x="106" y="156" class="stat-hi">4 parallel roles</text>
+  </g>
+</svg>
