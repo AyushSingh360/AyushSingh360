@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="220" viewBox="0 0 380 220">
+  <defs>
+    <clipPath id="clipRusty">
+      <rect width="380" height="220" rx="12" />
+    </clipPath>
+    <linearGradient id="bgRusty" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B1220" />
+      <stop offset="100%" style="stop-color:#12203A" />
+    </linearGradient>
+    <linearGradient id="glassRusty" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:0.10" />
+      <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:0.04" />
+    </linearGradient>
+    <linearGradient id="accentRusty" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#60A5FA" />
+      <stop offset="100%" style="stop-color:#E0F2FE" />
+    </linearGradient>
+    <filter id="glowRusty">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <style>
+    @keyframes pulseR { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+    @keyframes pingR { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    @keyframes snowRustyA {
+      0%   { transform: translate(0px, -14px); opacity: 0; }
+      10%  { opacity: 0.65; }
+      50%  { transform: translate(9px, 110px); opacity: 0.5; }
+      90%  { opacity: 0.65; }
+      100% { transform: translate(-7px, 234px); opacity: 0; }
+    }
+    @keyframes snowRustyB {
+      0%   { transform: translate(0px, -14px); opacity: 0; }
+      10%  { opacity: 0.45; }
+      50%  { transform: translate(-10px, 110px); opacity: 0.35; }
+      90%  { opacity: 0.45; }
+      100% { transform: translate(8px, 234px); opacity: 0; }
+    }
+    .card-bg { fill: url(#bgRusty); }
+    .card-glass { fill: url(#glassRusty); stroke: #BAE6FD; stroke-opacity: 0.24; stroke-width: 1; }
+    .title { font-family: 'Segoe UI', sans-serif; fill: #E0F2FE; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+    .desc { font-family: 'Segoe UI', sans-serif; fill: #94A3B8; font-size: 11.5px; }
+    .tag { font-family: 'JetBrains Mono', monospace; fill: #93C5FD; font-size: 9px; letter-spacing: 1px; }
+    .tag-bg { fill: #60A5FA; opacity: 0.14; }
+    .lang-dot { fill: #93C5FD; }
+    .lang { font-family: 'Segoe UI', sans-serif; fill: #94A3B8; font-size: 10px; }
+    .metric { font-family: 'Segoe UI', sans-serif; fill: #7DD3FC; font-size: 10px; }
+    .link-wave { stroke: #7DD3FC; stroke-width: 1.2; stroke-dasharray: 4 4; animation: pingR 1.8s linear infinite; }
+    .node-r { fill: #BAE6FD; animation: pulseR 2.2s ease-in-out infinite; }
+    .nr1 { animation-delay: 0s; }
+    .nr2 { animation-delay: 0.6s; }
+    .sfA { fill: #F0F9FF; animation: snowRustyA 7.6s linear infinite; }
+    .sfB { fill: #BAE6FD; animation: snowRustyB 10.2s linear infinite; }
+    .sfC { fill: #93C5FD; animation: snowRustyA 12.6s linear infinite; }
+  </style>
+
+  <!-- Frosted Card -->
+  <rect width="380" height="220" rx="12" class="card-bg" />
+  <rect x="0.5" y="0.5" width="379" height="219" rx="12" class="card-glass" />
+  <line x1="16" y1="1" x2="364" y2="1" stroke="#E0F2FE" stroke-opacity="0.32" stroke-width="1" />
+  <rect x="24" y="0" width="60" height="2" rx="1" fill="url(#accentRusty)" />
+
+  <!-- Continuous Snowfall -->
+  <g clip-path="url(#clipRusty)">
+    <g transform="translate(28,0)"><circle cx="0" cy="0" r="1.2" class="sfA" style="animation-delay:-0.3s" /></g>
+    <g transform="translate(64,0)"><circle cx="0" cy="0" r="1.6" class="sfB" style="animation-delay:-3.8s" /></g>
+    <g transform="translate(100,0)"><circle cx="0" cy="0" r="1.0" class="sfC" style="animation-delay:-7.5s" /></g>
+    <g transform="translate(136,0)"><circle cx="0" cy="0" r="1.4" class="sfA" style="animation-delay:-2.0s" /></g>
+    <g transform="translate(172,0)"><circle cx="0" cy="0" r="1.7" class="sfB" style="animation-delay:-6.1s" /></g>
+    <g transform="translate(208,0)"><circle cx="0" cy="0" r="1.1" class="sfC" style="animation-delay:-1.5s" /></g>
+    <g transform="translate(244,0)"><circle cx="0" cy="0" r="1.5" class="sfA" style="animation-delay:-5.2s" /></g>
+    <g transform="translate(280,0)"><circle cx="0" cy="0" r="1.2" class="sfB" style="animation-delay:-8.7s" /></g>
+    <g transform="translate(316,0)"><circle cx="0" cy="0" r="1.6" class="sfA" style="animation-delay:-2.9s" /></g>
+    <g transform="translate(352,0)"><circle cx="0" cy="0" r="1.1" class="sfC" style="animation-delay:-4.6s" /></g>
+    <g transform="translate(82,0)"><circle cx="0" cy="0" r="0.9" class="sfC" style="animation-delay:-10.0s" /></g>
+    <g transform="translate(192,0)"><circle cx="0" cy="0" r="1.0" class="sfB" style="animation-delay:-1.1s" /></g>
+    <g transform="translate(302,0)"><circle cx="0" cy="0" r="1.0" class="sfC" style="animation-delay:-7.0s" /></g>
+  </g>
+
+  <!-- Icon — Phone-PC QUIC Link -->
+  <g transform="translate(310, 22)">
+    <rect x="2" y="2" width="24" height="17" rx="2" fill="none" stroke="#93C5FD" stroke-width="1" opacity="0.75" />
+    <line x1="9" y1="22" x2="19" y2="22" stroke="#93C5FD" stroke-width="1" opacity="0.65" />
+    <rect x="30" y="16" width="12" height="22" rx="2" fill="none" stroke="#BAE6FD" stroke-width="1" opacity="0.85" />
+    <circle cx="36" cy="34" r="1" fill="#BAE6FD" opacity="0.75" />
+    <path d="M 14 25 Q 20 34 29 28" fill="none" class="link-wave" opacity="0.85" />
+    <circle cx="14" cy="10" r="2" class="node-r nr1" filter="url(#glowRusty)" />
+    <circle cx="36" cy="24" r="2" class="node-r nr2" filter="url(#glowRusty)" />
+  </g>
+
+  <!-- Title -->
+  <text x="24" y="40" class="title">RUSTYLINK</text>
+
+  <!-- Description -->
+  <text x="24" y="65" class="desc">
+    <tspan x="24" dy="0">Glassmorphic Phone–PC sync platform on a shared</tspan>
+    <tspan x="24" dy="16">Rust QUIC + mTLS core, powering a Tauri v2</tspan>
+    <tspan x="24" dy="16">desktop app and Android companion via UniFFI</tspan>
+    <tspan x="24" dy="16">(clipboard, files, media, H.264 screen mirror).</tspan>
+  </text>
+
+  <!-- Tags -->
+  <rect x="24" y="140" width="42" height="18" rx="9" class="tag-bg" />
+  <text x="45" y="153" text-anchor="middle" class="tag">RUST</text>
+
+  <rect x="74" y="140" width="42" height="18" rx="9" class="tag-bg" />
+  <text x="95" y="153" text-anchor="middle" class="tag">QUIC</text>
+
+  <rect x="124" y="140" width="64" height="18" rx="9" class="tag-bg" />
+  <text x="156" y="153" text-anchor="middle" class="tag">TAURI V2</text>
+
+  <rect x="196" y="140" width="58" height="18" rx="9" class="tag-bg" />
+  <text x="225" y="153" text-anchor="middle" class="tag">ANDROID</text>
+
+  <rect x="262" y="140" width="50" height="18" rx="9" class="tag-bg" />
+  <text x="287" y="153" text-anchor="middle" class="tag">UNIFFI</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="178" x2="356" y2="178" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.6" />
+
+  <!-- Language -->
+  <circle cx="30" cy="198" r="4" class="lang-dot" />
+  <text x="40" y="202" class="lang">Rust</text>
+
+  <!-- Version -->
+  <text x="340" y="202" text-anchor="end" class="metric">v0.1.0</text>
+
+  <!-- View arrow -->
+  <text x="348" y="202" font-family="'Segoe UI', sans-serif" fill="#BAE6FD" font-size="12" opacity="0.75">→</text>
+</svg>
