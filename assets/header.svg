@@ -1,16 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
   <defs>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#8B6914;stop-opacity:0.6" />
-      <stop offset="50%" style="stop-color:#C4A24E;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#8B6914;stop-opacity:0.6" />
+    <clipPath id="clipHeader">
+      <rect width="800" height="200" rx="12" />
+    </clipPath>
+    <linearGradient id="frostText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7DD3FC;stop-opacity:0.85" />
+      <stop offset="50%" style="stop-color:#F0F9FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7DD3FC;stop-opacity:0.85" />
     </linearGradient>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#0D0D0F;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#111116;stop-opacity:1" />
+    <linearGradient id="frostBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#09111E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0F1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0B1424;stop-opacity:1" />
     </linearGradient>
-    <filter id="softGlow">
-      <feGaussianBlur stdDeviation="2" result="blur" />
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:0.10" />
+      <stop offset="45%" style="stop-color:#7DD3FC;stop-opacity:0.03" />
+      <stop offset="100%" style="stop-color:#38BDF8;stop-opacity:0.06" />
+    </linearGradient>
+    <radialGradient id="frostGlowBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" style="stop-color:#38BDF8;stop-opacity:0.14" />
+      <stop offset="100%" style="stop-color:#09111E;stop-opacity:0" />
+    </radialGradient>
+    <filter id="iceGlow">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -20,66 +33,81 @@
 
   <style>
     @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes slideUp { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-    @keyframes shimmer { 0% { opacity: 0.3; } 50% { opacity: 0.8; } 100% { opacity: 0.3; } }
     @keyframes dash { to { stroke-dashoffset: 0; } }
-    @keyframes pulse { 0%, 100% { r: 1.5; opacity: 0.3; } 50% { r: 3; opacity: 0.8; } }
+    @keyframes snowFallA {
+      0%   { transform: translate(0px, -16px); opacity: 0; }
+      10%  { opacity: 0.75; }
+      50%  { transform: translate(10px, 100px); opacity: 0.65; }
+      90%  { opacity: 0.75; }
+      100% { transform: translate(-6px, 216px); opacity: 0; }
+    }
+    @keyframes snowFallB {
+      0%   { transform: translate(0px, -16px); opacity: 0; }
+      10%  { opacity: 0.55; }
+      50%  { transform: translate(-12px, 100px); opacity: 0.45; }
+      90%  { opacity: 0.55; }
+      100% { transform: translate(8px, 216px); opacity: 0; }
+    }
 
-    .name { font-family: 'Segoe UI', Tahoma, sans-serif; fill: url(#goldGrad); font-size: 56px; font-weight: 700; letter-spacing: 8px; filter: url(#softGlow); animation: fadeIn 1.5s ease-out; }
-    .tagline { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #6A6560; font-size: 14px; letter-spacing: 8px; animation: fadeIn 2s ease-out 0.5s both; }
-    .decorator { stroke: #C4A24E; stroke-width: 1; fill: none; opacity: 0.4; }
-    .star { fill: #C4A24E; animation: shimmer 3s ease-in-out infinite; }
-    .s1 { animation-delay: 0s; }
-    .s2 { animation-delay: 0.5s; }
-    .s3 { animation-delay: 1s; }
-    .s4 { animation-delay: 1.5s; }
-    .s5 { animation-delay: 2s; }
-    .s6 { animation-delay: 0.3s; }
-    .line-anim { stroke: #C4A24E; stroke-width: 0.5; opacity: 0.3; stroke-dasharray: 200; stroke-dashoffset: 200; animation: dash 2s ease-out forwards; }
+    .name { font-family: 'Segoe UI', Tahoma, sans-serif; fill: url(#frostText); font-size: 56px; font-weight: 700; letter-spacing: 8px; filter: url(#iceGlow); animation: fadeIn 1.5s ease-out; }
+    .tagline { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #94A3B8; font-size: 14px; letter-spacing: 8px; animation: fadeIn 2s ease-out 0.5s both; }
+    .decorator { stroke: #BAE6FD; stroke-width: 1; fill: none; opacity: 0.45; }
+    .line-anim { stroke: #7DD3FC; stroke-width: 0.6; opacity: 0.35; stroke-dasharray: 200; stroke-dashoffset: 200; animation: dash 2s ease-out forwards; }
     .line-anim2 { animation-delay: 0.5s; }
-    .particle { animation: pulse 2.5s ease-in-out infinite; }
-    .p1 { animation-delay: 0s; }
-    .p2 { animation-delay: 0.8s; }
-    .p3 { animation-delay: 1.6s; }
-    .p4 { animation-delay: 0.4s; }
-    .p5 { animation-delay: 1.2s; }
+    .flakeA { fill: #F0F9FF; animation: snowFallA 7s linear infinite; }
+    .flakeB { fill: #BAE6FD; animation: snowFallB 9.5s linear infinite; }
+    .flakeC { fill: #7DD3FC; animation: snowFallA 12s linear infinite; }
   </style>
 
-  <!-- Background -->
-  <rect width="800" height="200" fill="url(#bgGrad)" rx="8" />
+  <!-- Frosted Glass Background -->
+  <rect width="800" height="200" fill="url(#frostBg)" rx="12" />
+  <rect width="800" height="200" fill="url(#frostGlowBg)" rx="12" />
+  <rect x="0.5" y="0.5" width="799" height="199" fill="url(#glassSheen)" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="1" rx="12" />
+  <line x1="24" y1="1" x2="776" y2="1" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Continuous Snowfall Layer -->
+  <g clip-path="url(#clipHeader)">
+    <g transform="translate(35,0)"><circle cx="0" cy="0" r="1.4" class="flakeA" style="animation-delay:-0.5s" /></g>
+    <g transform="translate(78,0)"><circle cx="0" cy="0" r="1.8" class="flakeB" style="animation-delay:-3.2s" /></g>
+    <g transform="translate(120,0)"><circle cx="0" cy="0" r="1.1" class="flakeC" style="animation-delay:-6.8s" /></g>
+    <g transform="translate(162,0)"><circle cx="0" cy="0" r="1.6" class="flakeA" style="animation-delay:-2.1s" /></g>
+    <g transform="translate(205,0)"><circle cx="0" cy="0" r="2.0" class="flakeB" style="animation-delay:-5.4s" /></g>
+    <g transform="translate(248,0)"><circle cx="0" cy="0" r="1.2" class="flakeC" style="animation-delay:-1.7s" /></g>
+    <g transform="translate(290,0)"><circle cx="0" cy="0" r="1.5" class="flakeA" style="animation-delay:-4.6s" /></g>
+    <g transform="translate(335,0)"><circle cx="0" cy="0" r="1.1" class="flakeB" style="animation-delay:-8.1s" /></g>
+    <g transform="translate(380,0)"><circle cx="0" cy="0" r="1.9" class="flakeA" style="animation-delay:-1.1s" /></g>
+    <g transform="translate(422,0)"><circle cx="0" cy="0" r="1.3" class="flakeC" style="animation-delay:-9.3s" /></g>
+    <g transform="translate(465,0)"><circle cx="0" cy="0" r="1.7" class="flakeB" style="animation-delay:-2.9s" /></g>
+    <g transform="translate(510,0)"><circle cx="0" cy="0" r="1.2" class="flakeA" style="animation-delay:-5.9s" /></g>
+    <g transform="translate(555,0)"><circle cx="0" cy="0" r="2.1" class="flakeB" style="animation-delay:-0.8s" /></g>
+    <g transform="translate(598,0)"><circle cx="0" cy="0" r="1.4" class="flakeC" style="animation-delay:-7.4s" /></g>
+    <g transform="translate(640,0)"><circle cx="0" cy="0" r="1.6" class="flakeA" style="animation-delay:-3.8s" /></g>
+    <g transform="translate(682,0)"><circle cx="0" cy="0" r="1.2" class="flakeB" style="animation-delay:-6.2s" /></g>
+    <g transform="translate(725,0)"><circle cx="0" cy="0" r="1.8" class="flakeA" style="animation-delay:-2.5s" /></g>
+    <g transform="translate(768,0)"><circle cx="0" cy="0" r="1.3" class="flakeC" style="animation-delay:-4.9s" /></g>
+    <g transform="translate(95,0)"><circle cx="0" cy="0" r="0.9" class="flakeC" style="animation-delay:-10.4s" /></g>
+    <g transform="translate(310,0)"><circle cx="0" cy="0" r="1.0" class="flakeB" style="animation-delay:-4.1s" /></g>
+    <g transform="translate(490,0)"><circle cx="0" cy="0" r="0.9" class="flakeC" style="animation-delay:-3.0s" /></g>
+    <g transform="translate(705,0)"><circle cx="0" cy="0" r="1.0" class="flakeB" style="animation-delay:-7.9s" /></g>
+  </g>
 
   <!-- Decorative corner elements -->
-  <path d="M 30 30 L 30 10 L 50 10" class="decorator" />
-  <path d="M 770 30 L 770 10 L 750 10" class="decorator" />
-  <path d="M 30 170 L 30 190 L 50 190" class="decorator" />
-  <path d="M 770 170 L 770 190 L 750 190" class="decorator" />
+  <path d="M 30 30 L 30 12 L 48 12" class="decorator" />
+  <path d="M 770 30 L 770 12 L 752 12" class="decorator" />
+  <path d="M 30 170 L 30 188 L 48 188" class="decorator" />
+  <path d="M 770 170 L 770 188 L 752 188" class="decorator" />
 
-  <!-- Animated decorative lines -->
-  <line x1="120" y1="100" x2="280" y2="100" class="line-anim" />
-  <line x1="520" y1="100" x2="680" y2="100" class="line-anim line-anim2" />
-
-  <!-- Floating particles -->
-  <circle cx="100" cy="50" r="1.5" fill="#C4A24E" class="particle p1" />
-  <circle cx="700" cy="60" r="1.5" fill="#C4A24E" class="particle p2" />
-  <circle cx="150" cy="150" r="1.5" fill="#C4A24E" class="particle p3" />
-  <circle cx="650" cy="140" r="1.5" fill="#C4A24E" class="particle p4" />
-  <circle cx="400" cy="30" r="1.5" fill="#C4A24E" class="particle p5" />
-
-  <!-- Shimmer stars -->
-  <circle cx="200" cy="40" r="1" class="star s1" />
-  <circle cx="600" cy="45" r="1" class="star s2" />
-  <circle cx="350" cy="170" r="1" class="star s3" />
-  <circle cx="500" cy="35" r="1" class="star s4" />
-  <circle cx="130" cy="130" r="1" class="star s5" />
-  <circle cx="680" cy="160" r="1" class="star s6" />
+  <!-- Animated frost lines -->
+  <line x1="115" y1="100" x2="265" y2="100" class="line-anim" />
+  <line x1="535" y1="100" x2="685" y2="100" class="line-anim line-anim2" />
 
   <!-- Main Name -->
   <text x="400" y="105" text-anchor="middle" class="name">AYUSH SINGH</text>
 
   <!-- Tagline -->
-  <text x="400" y="145" text-anchor="middle" class="tagline">FULL-STACK  ·  AI/ML  ·  CREATIVE DEV</text>
+  <text x="400" y="145" text-anchor="middle" class="tagline">FULL-STACK AI ENGINEER</text>
 
-  <!-- Diamond decorators around tagline -->
-  <polygon points="270,140 274,136 278,140 274,144" fill="#C4A24E" opacity="0.4" />
-  <polygon points="522,140 526,136 530,140 526,144" fill="#C4A24E" opacity="0.4" />
+  <!-- Diamond crystal decorators around tagline -->
+  <polygon points="212,140 216,136 220,140 216,144" fill="#7DD3FC" opacity="0.55" />
+  <polygon points="580,140 584,136 588,140 584,144" fill="#7DD3FC" opacity="0.55" />
 </svg>
