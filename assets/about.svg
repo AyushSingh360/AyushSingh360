@@ -1,36 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280">
   <defs>
+    <clipPath id="clipAbout">
+      <rect width="800" height="280" rx="12" />
+    </clipPath>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0F0F12;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#13131A;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#0B1220;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#111C33;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="goldLine" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#C4A24E;stop-opacity:0" />
-      <stop offset="50%" style="stop-color:#C4A24E;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#C4A24E;stop-opacity:0" />
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:0.09" />
+      <stop offset="50%" style="stop-color:#7DD3FC;stop-opacity:0.02" />
+      <stop offset="100%" style="stop-color:#38BDF8;stop-opacity:0.05" />
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="1.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
+    <linearGradient id="iceLine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7DD3FC;stop-opacity:0" />
+      <stop offset="50%" style="stop-color:#BAE6FD;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7DD3FC;stop-opacity:0" />
+    </linearGradient>
   </defs>
 
   <style>
     @keyframes fadeSlideIn { 0% { opacity: 0; transform: translateX(-15px); } 100% { opacity: 1; transform: translateX(0); } }
-    @keyframes barFill { 0% { width: 0; } 100% { width: 100%; } }
     @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes snowAboutA {
+      0%   { transform: translate(0px, -16px); opacity: 0; }
+      10%  { opacity: 0.55; }
+      50%  { transform: translate(12px, 140px); opacity: 0.45; }
+      90%  { opacity: 0.55; }
+      100% { transform: translate(-8px, 296px); opacity: 0; }
+    }
+    @keyframes snowAboutB {
+      0%   { transform: translate(0px, -16px); opacity: 0; }
+      10%  { opacity: 0.4; }
+      50%  { transform: translate(-10px, 140px); opacity: 0.35; }
+      90%  { opacity: 0.4; }
+      100% { transform: translate(10px, 296px); opacity: 0; }
+    }
 
-    .card-bg { fill: url(#cardBg); stroke: #1E1E24; stroke-width: 1; }
-    .section-title { font-family: 'Segoe UI', sans-serif; fill: #C4A24E; font-size: 11px; font-weight: 700; letter-spacing: 4px; }
-    .item-icon { font-family: 'Segoe UI', sans-serif; font-size: 16px; }
-    .item-text { font-family: 'Segoe UI', sans-serif; fill: #E8E2D5; font-size: 14px; }
-    .item-sub { font-family: 'Segoe UI', sans-serif; fill: #6A6560; font-size: 12px; font-style: italic; }
-    .accent { fill: #C4A24E; }
-    .gold-bar { fill: url(#goldLine); }
+    .card-bg { fill: url(#cardBg); }
+    .card-glass { fill: url(#glassSheen); stroke: #BAE6FD; stroke-opacity: 0.22; stroke-width: 1; }
+    .section-title { font-family: 'Segoe UI', sans-serif; fill: #BAE6FD; font-size: 11px; font-weight: 700; letter-spacing: 4px; }
+    .item-text { font-family: 'Segoe UI', sans-serif; fill: #E2E8F0; font-size: 14px; }
+    .item-sub { font-family: 'Segoe UI', sans-serif; fill: #94A3B8; font-size: 12px; font-style: italic; }
+    .accent { fill: #7DD3FC; }
+    .ice-bar { fill: url(#iceLine); }
 
     .row1 { animation: fadeSlideIn 0.6s ease-out 0.2s both; }
     .row2 { animation: fadeSlideIn 0.6s ease-out 0.4s both; }
@@ -39,47 +53,73 @@
     .row5 { animation: fadeSlideIn 0.6s ease-out 1.0s both; }
     .row6 { animation: fadeSlideIn 0.6s ease-out 1.2s both; }
 
-    .cursor { animation: blink 1s step-end infinite; fill: #C4A24E; }
+    .cursor { animation: blink 1s step-end infinite; fill: #7DD3FC; }
     .status-dot { animation: pulse 2s ease-in-out infinite; }
+    .afA { fill: #E0F2FE; animation: snowAboutA 8.5s linear infinite; }
+    .afB { fill: #BAE6FD; animation: snowAboutB 11s linear infinite; }
+    .afC { fill: #7DD3FC; animation: snowAboutA 13.5s linear infinite; }
   </style>
 
-  <!-- Card background -->
+  <!-- Frosted Card background -->
   <rect x="0" y="0" width="800" height="280" rx="12" class="card-bg" />
+  <rect x="0.5" y="0.5" width="799" height="279" rx="12" class="card-glass" />
+  <line x1="20" y1="1" x2="780" y2="1" stroke="#E0F2FE" stroke-opacity="0.32" stroke-width="1" />
 
-  <!-- Gold accent bar on left -->
-  <rect x="0" y="40" width="3" height="200" rx="1.5" class="gold-bar" />
+  <!-- Continuous Snowfall Layer -->
+  <g clip-path="url(#clipAbout)">
+    <g transform="translate(40,0)"><circle cx="0" cy="0" r="1.4" class="afA" style="animation-delay:-0.9s" /></g>
+    <g transform="translate(90,0)"><circle cx="0" cy="0" r="1.8" class="afB" style="animation-delay:-4.2s" /></g>
+    <g transform="translate(145,0)"><circle cx="0" cy="0" r="1.1" class="afC" style="animation-delay:-8.7s" /></g>
+    <g transform="translate(200,0)"><circle cx="0" cy="0" r="1.5" class="afA" style="animation-delay:-2.5s" /></g>
+    <g transform="translate(255,0)"><circle cx="0" cy="0" r="1.9" class="afB" style="animation-delay:-6.8s" /></g>
+    <g transform="translate(310,0)"><circle cx="0" cy="0" r="1.2" class="afC" style="animation-delay:-1.3s" /></g>
+    <g transform="translate(365,0)"><circle cx="0" cy="0" r="1.6" class="afA" style="animation-delay:-5.1s" /></g>
+    <g transform="translate(420,0)"><circle cx="0" cy="0" r="1.3" class="afB" style="animation-delay:-9.4s" /></g>
+    <g transform="translate(475,0)"><circle cx="0" cy="0" r="1.7" class="afA" style="animation-delay:-3.7s" /></g>
+    <g transform="translate(530,0)"><circle cx="0" cy="0" r="1.1" class="afC" style="animation-delay:-11.2s" /></g>
+    <g transform="translate(585,0)"><circle cx="0" cy="0" r="1.8" class="afB" style="animation-delay:-2.1s" /></g>
+    <g transform="translate(640,0)"><circle cx="0" cy="0" r="1.3" class="afA" style="animation-delay:-7.3s" /></g>
+    <g transform="translate(695,0)"><circle cx="0" cy="0" r="1.6" class="afB" style="animation-delay:-5.8s" /></g>
+    <g transform="translate(750,0)"><circle cx="0" cy="0" r="1.2" class="afC" style="animation-delay:-0.4s" /></g>
+    <g transform="translate(175,0)"><circle cx="0" cy="0" r="1.0" class="afC" style="animation-delay:-6.0s" /></g>
+    <g transform="translate(395,0)"><circle cx="0" cy="0" r="1.0" class="afB" style="animation-delay:-1.8s" /></g>
+    <g transform="translate(615,0)"><circle cx="0" cy="0" r="1.1" class="afC" style="animation-delay:-9.9s" /></g>
+  </g>
+
+  <!-- Frost accent bar on left -->
+  <rect x="0" y="40" width="3" height="200" rx="1.5" class="ice-bar" />
 
   <!-- Title bar -->
-  <rect x="20" y="15" width="760" height="30" rx="4" fill="#0A0A0C" opacity="0.5" />
-  <circle cx="38" cy="30" r="5" fill="#FF5F57" opacity="0.8" />
-  <circle cx="58" cy="30" r="5" fill="#FEBC2E" opacity="0.8" />
-  <circle cx="78" cy="30" r="5" fill="#28C840" opacity="0.8" />
+  <rect x="20" y="15" width="760" height="30" rx="6" fill="#0F172A" fill-opacity="0.65" stroke="#BAE6FD" stroke-opacity="0.12" />
+  <circle cx="38" cy="30" r="5" fill="#7DD3FC" opacity="0.85" />
+  <circle cx="58" cy="30" r="5" fill="#38BDF8" opacity="0.7" />
+  <circle cx="78" cy="30" r="5" fill="#E0F2FE" opacity="0.85" />
   <text x="400" y="35" text-anchor="middle" class="section-title">ABOUT_ME.SH</text>
   <rect x="745" y="24" width="8" height="12" class="cursor" />
 
   <!-- Status indicator -->
-  <circle cx="35" cy="70" r="4" fill="#28C840" class="status-dot" />
-  <text x="48" y="74" class="item-sub">online · available for collaboration</text>
+  <circle cx="35" cy="70" r="4" fill="#38BDF8" class="status-dot" />
+  <text x="48" y="74" class="item-sub">online · open to Full-Stack AI Engineer roles &amp; collaborations</text>
 
   <!-- Content rows -->
   <g class="row1">
     <text x="35" y="106" class="accent" font-family="'Segoe UI', sans-serif" font-size="14">▸</text>
-    <text x="55" y="106" class="item-text">Currently building <tspan fill="#C4A24E" font-weight="600">AI projects</tspan> — agents, LLMs, smart automation</text>
+    <text x="55" y="106" class="item-text">2025 BCA Graduate (<tspan fill="#7DD3FC" font-weight="600">IGNOU · 8.0 CGPA</tspan>) &amp; Full-Stack AI Engineer</text>
   </g>
 
   <g class="row2">
     <text x="35" y="136" class="accent" font-family="'Segoe UI', sans-serif" font-size="14">▸</text>
-    <text x="55" y="136" class="item-text">Open to collaborating on <tspan fill="#C4A24E" font-weight="600">full-stack products</tspan> — especially meaningful tools</text>
+    <text x="55" y="136" class="item-text">Focused on <tspan fill="#7DD3FC" font-weight="600">LLM post-training (GRPO)</tspan>, RAG pipelines &amp; multi-agent systems</text>
   </g>
 
   <g class="row3">
     <text x="35" y="166" class="accent" font-family="'Segoe UI', sans-serif" font-size="14">▸</text>
-    <text x="55" y="166" class="item-text">Deep diving into <tspan fill="#C4A24E" font-weight="600">Java · React</tspan> — sharpening the stack</text>
+    <text x="55" y="166" class="item-text">Building across <tspan fill="#7DD3FC" font-weight="600">Python · TypeScript · PyTorch · FastAPI · React · Next.js</tspan></text>
   </g>
 
   <g class="row4">
     <text x="35" y="196" class="accent" font-family="'Segoe UI', sans-serif" font-size="14">▸</text>
-    <text x="55" y="196" class="item-text">Fluent in <tspan fill="#C4A24E" font-weight="600">JS · Python · ML &amp; AI</tspan> — building across the stack</text>
+    <text x="55" y="196" class="item-text">Shipping from <tspan fill="#7DD3FC" font-weight="600">fine-tuning &amp; retrieval calibration</tspan> to production UIs</text>
   </g>
 
   <g class="row5">
@@ -89,6 +129,6 @@
 
   <!-- Location -->
   <g class="row6">
-    <text x="35" y="260" class="item-sub">📍 Based in India · Building with intent</text>
+    <text x="35" y="260" class="item-sub">📍 Delhi, India · ashthewizard360.vercel.app</text>
   </g>
 </svg>
