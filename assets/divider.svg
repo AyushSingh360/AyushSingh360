@@ -1,31 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="20" viewBox="0 0 600 20">
-  <style>
-    @keyframes shimmerLine { 0% { opacity: 0.2; } 50% { opacity: 0.8; } 100% { opacity: 0.2; } }
-    @keyframes pulse { 0%, 100% { r: 2; opacity: 0.4; } 50% { r: 3.5; opacity: 1; } }
-    .line-left { stroke: url(#divGradLeft); stroke-width: 0.8; }
-    .line-right { stroke: url(#divGradRight); stroke-width: 0.8; }
-    .center-diamond { fill: #C4A24E; animation: shimmerLine 2.5s ease-in-out infinite; }
-    .dot { fill: #C4A24E; animation: pulse 2s ease-in-out infinite; }
-    .dot-left { animation-delay: 0.3s; }
-    .dot-right { animation-delay: 0.6s; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="40" viewBox="0 0 600 40">
   <defs>
+    <clipPath id="clipDiv">
+      <rect width="600" height="40" />
+    </clipPath>
     <linearGradient id="divGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#C4A24E;stop-opacity:0" />
-      <stop offset="100%" style="stop-color:#C4A24E;stop-opacity:0.8" />
+      <stop offset="0%" style="stop-color:#7DD3FC;stop-opacity:0" />
+      <stop offset="100%" style="stop-color:#BAE6FD;stop-opacity:0.85" />
     </linearGradient>
     <linearGradient id="divGradRight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#C4A24E;stop-opacity:0.8" />
-      <stop offset="100%" style="stop-color:#C4A24E;stop-opacity:0" />
+      <stop offset="0%" style="stop-color:#BAE6FD;stop-opacity:0.85" />
+      <stop offset="100%" style="stop-color:#7DD3FC;stop-opacity:0" />
     </linearGradient>
   </defs>
+  <style>
+    @keyframes shimmerLine { 0% { opacity: 0.25; } 50% { opacity: 0.9; } 100% { opacity: 0.25; } }
+    @keyframes pulse { 0%, 100% { r: 2; opacity: 0.45; } 50% { r: 3.5; opacity: 1; } }
+    @keyframes snowDivA {
+      0%   { transform: translate(0px, -6px); opacity: 0; }
+      20%  { opacity: 0.75; }
+      80%  { opacity: 0.65; }
+      100% { transform: translate(8px, 46px); opacity: 0; }
+    }
+    @keyframes snowDivB {
+      0%   { transform: translate(0px, -6px); opacity: 0; }
+      20%  { opacity: 0.55; }
+      80%  { opacity: 0.5; }
+      100% { transform: translate(-8px, 46px); opacity: 0; }
+    }
+    .line-left { stroke: url(#divGradLeft); stroke-width: 0.9; }
+    .line-right { stroke: url(#divGradRight); stroke-width: 0.9; }
+    .center-diamond { fill: #BAE6FD; animation: shimmerLine 2.5s ease-in-out infinite; }
+    .dot { fill: #7DD3FC; animation: pulse 2s ease-in-out infinite; }
+    .dot-left { animation-delay: 0.3s; }
+    .dot-right { animation-delay: 0.6s; }
+    .dfA { fill: #F0F9FF; animation: snowDivA 3.6s linear infinite; }
+    .dfB { fill: #BAE6FD; animation: snowDivB 4.6s linear infinite; }
+  </style>
+
+  <!-- Snowfall flurries across section divider -->
+  <g clip-path="url(#clipDiv)">
+    <g transform="translate(30,0)"><circle cx="0" cy="0" r="1.2" class="dfA" style="animation-delay:-0.4s" /></g>
+    <g transform="translate(75,0)"><circle cx="0" cy="0" r="1.5" class="dfB" style="animation-delay:-1.9s" /></g>
+    <g transform="translate(120,0)"><circle cx="0" cy="0" r="1.0" class="dfA" style="animation-delay:-2.7s" /></g>
+    <g transform="translate(165,0)"><circle cx="0" cy="0" r="1.4" class="dfB" style="animation-delay:-0.8s" /></g>
+    <g transform="translate(210,0)"><circle cx="0" cy="0" r="1.1" class="dfA" style="animation-delay:-3.1s" /></g>
+    <g transform="translate(255,0)"><circle cx="0" cy="0" r="1.5" class="dfB" style="animation-delay:-1.3s" /></g>
+    <g transform="translate(305,0)"><circle cx="0" cy="0" r="1.2" class="dfA" style="animation-delay:-2.2s" /></g>
+    <g transform="translate(350,0)"><circle cx="0" cy="0" r="1.4" class="dfB" style="animation-delay:-3.7s" /></g>
+    <g transform="translate(395,0)"><circle cx="0" cy="0" r="1.1" class="dfA" style="animation-delay:-0.9s" /></g>
+    <g transform="translate(440,0)"><circle cx="0" cy="0" r="1.5" class="dfB" style="animation-delay:-2.5s" /></g>
+    <g transform="translate(485,0)"><circle cx="0" cy="0" r="1.2" class="dfA" style="animation-delay:-1.6s" /></g>
+    <g transform="translate(530,0)"><circle cx="0" cy="0" r="1.4" class="dfB" style="animation-delay:-3.9s" /></g>
+    <g transform="translate(570,0)"><circle cx="0" cy="0" r="1.1" class="dfA" style="animation-delay:-0.2s" /></g>
+  </g>
+
   <!-- Left line -->
-  <line x1="100" y1="10" x2="280" y2="10" class="line-left" />
-  <!-- Center diamond -->
-  <polygon points="296,10 300,5 304,10 300,15" class="center-diamond" />
+  <line x1="100" y1="20" x2="280" y2="20" class="line-left" />
+  <!-- Center ice crystal -->
+  <polygon points="296,20 300,15 304,20 300,25" class="center-diamond" />
   <!-- Right line -->
-  <line x1="320" y1="10" x2="500" y2="10" class="line-right" />
-  <!-- Pulsing dots -->
-  <circle cx="285" cy="10" r="2" class="dot dot-left" />
-  <circle cx="315" cy="10" r="2" class="dot dot-right" />
+  <line x1="320" y1="20" x2="500" y2="20" class="line-right" />
+  <!-- Pulsing ice dots -->
+  <circle cx="285" cy="20" r="2" class="dot dot-left" />
+  <circle cx="315" cy="20" r="2" class="dot dot-right" />
 </svg>
