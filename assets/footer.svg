@@ -1,24 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="60" viewBox="0 0 500 60">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
+  <defs>
+    <clipPath id="clipFooter">
+      <rect width="640" height="100" />
+    </clipPath>
+  </defs>
   <style>
     @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-    @keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.4); } }
-    .footer-text { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #C4A24E; font-size: 14px; font-weight: 600; letter-spacing: 4px; animation: glow 3s ease-in-out infinite; }
-    .sub-text { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #6A6560; font-size: 11px; letter-spacing: 6px; }
-    .dot { fill: #C4A24E; animation: pulse 2s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+    @keyframes snowFootA {
+      0%   { transform: translate(0px, -10px); opacity: 0; }
+      15%  { opacity: 0.7; }
+      85%  { opacity: 0.6; }
+      100% { transform: translate(10px, 110px); opacity: 0; }
+    }
+    @keyframes snowFootB {
+      0%   { transform: translate(0px, -10px); opacity: 0; }
+      15%  { opacity: 0.5; }
+      85%  { opacity: 0.45; }
+      100% { transform: translate(-10px, 110px); opacity: 0; }
+    }
+    .footer-text { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #BAE6FD; font-size: 18px; font-weight: 600; letter-spacing: 5px; animation: glow 3s ease-in-out infinite; }
+    .sub-text { font-family: 'Segoe UI', Tahoma, sans-serif; fill: #94A3B8; font-size: 13px; letter-spacing: 7px; }
+    .dot { fill: #7DD3FC; animation: pulse 2s ease-in-out infinite; }
     .d1 { animation-delay: 0s; }
     .d2 { animation-delay: 0.4s; }
     .d3 { animation-delay: 0.8s; }
-    .line { stroke: #C4A24E; stroke-width: 0.5; opacity: 0.3; }
+    .line { stroke: #7DD3FC; stroke-width: 0.8; opacity: 0.38; }
+    .ffA { fill: #F0F9FF; animation: snowFootA 5s linear infinite; }
+    .ffB { fill: #BAE6FD; animation: snowFootB 6.4s linear infinite; }
   </style>
+
+  <!-- Snowfall across footer -->
+  <g clip-path="url(#clipFooter)">
+    <g transform="translate(36,0)"><circle cx="0" cy="0" r="1.3" class="ffA" style="animation-delay:-0.5s" /></g>
+    <g transform="translate(92,0)"><circle cx="0" cy="0" r="1.7" class="ffB" style="animation-delay:-2.4s" /></g>
+    <g transform="translate(150,0)"><circle cx="0" cy="0" r="1.1" class="ffA" style="animation-delay:-3.8s" /></g>
+    <g transform="translate(210,0)"><circle cx="0" cy="0" r="1.5" class="ffB" style="animation-delay:-1.2s" /></g>
+    <g transform="translate(270,0)"><circle cx="0" cy="0" r="1.2" class="ffA" style="animation-delay:-3.1s" /></g>
+    <g transform="translate(330,0)"><circle cx="0" cy="0" r="1.6" class="ffB" style="animation-delay:-4.7s" /></g>
+    <g transform="translate(390,0)"><circle cx="0" cy="0" r="1.3" class="ffA" style="animation-delay:-1.9s" /></g>
+    <g transform="translate(450,0)"><circle cx="0" cy="0" r="1.5" class="ffB" style="animation-delay:-3.4s" /></g>
+    <g transform="translate(510,0)"><circle cx="0" cy="0" r="1.2" class="ffA" style="animation-delay:-0.9s" /></g>
+    <g transform="translate(568,0)"><circle cx="0" cy="0" r="1.6" class="ffB" style="animation-delay:-5.3s" /></g>
+    <g transform="translate(612,0)"><circle cx="0" cy="0" r="1.2" class="ffA" style="animation-delay:-2.6s" /></g>
+  </g>
+
   <!-- Decorative lines -->
-  <line x1="50" y1="18" x2="160" y2="18" class="line" />
-  <line x1="340" y1="18" x2="450" y2="18" class="line" />
+  <line x1="45" y1="32" x2="185" y2="32" class="line" />
+  <line x1="455" y1="32" x2="595" y2="32" class="line" />
   <!-- Main text -->
-  <text x="250" y="22" text-anchor="middle" class="footer-text">◈ AYUSH SINGH ◈</text>
-  <!-- Animated dots -->
-  <circle cx="225" cy="42" r="2" class="dot d1" />
-  <circle cx="250" cy="42" r="2" class="dot d2" />
-  <circle cx="275" cy="42" r="2" class="dot d3" />
+  <text x="320" y="38" text-anchor="middle" class="footer-text">◈ AYUSH SINGH ◈</text>
+  <!-- Animated ice dots -->
+  <circle cx="290" cy="62" r="2.5" class="dot d1" />
+  <circle cx="320" cy="62" r="2.5" class="dot d2" />
+  <circle cx="350" cy="62" r="2.5" class="dot d3" />
   <!-- Sub text -->
-  <text x="250" y="56" text-anchor="middle" class="sub-text">FULL-STACK · AI/ML · CREATIVE</text>
+  <text x="320" y="86" text-anchor="middle" class="sub-text">FULL-STACK AI ENGINEER</text>
 </svg>
